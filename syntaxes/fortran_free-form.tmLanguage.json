@@ -908,15 +908,28 @@
       }
     },
     "concurrent-attribute": {
-      "comment": "Introduced in the Fortran 2003 standard.",
+      "comment": "DO CONCURRENT (Fortran 2008), locality specs (2018) and REDUCE (2023).",
       "begin": "(?i)\\G\\s*\\b(concurrent)\\b",
       "beginCaptures": {
         "1": {
-          "name": "keyword.control.while.fortran"
+          "name": "keyword.control.concurrent.fortran"
         }
       },
       "end": "(?=[;!\\n])",
       "patterns": [
+        {
+          "match": "(?i)\\b(local|local_init|shared|reduce)\\b(?=\\s*\\()",
+          "name": "keyword.other.locality.fortran"
+        },
+        {
+          "match": "(?i)\\b(default)\\s*(\\()\\s*(none)\\s*(\\))",
+          "captures": {
+            "1": { "name": "keyword.control.default.fortran" },
+            "2": { "name": "punctuation.parentheses.left.fortran" },
+            "3": { "name": "keyword.other.none.fortran" },
+            "4": { "name": "punctuation.parentheses.right.fortran" }
+          }
+        },
         {
           "include": "#parentheses"
         },

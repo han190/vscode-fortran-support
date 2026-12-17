@@ -15,6 +15,17 @@ program test
     a(i) = i
   end do
 
+  do concurrent (i = 1:n) local(tmp) LOCAL_INIT(seed) shared(a) default(none)
+    tmp = seed + i
+    a(i) = tmp
+  end do
+
+  do concurrent (i = 1:n, a(i) > 0) &
+    & reduce(+: total) reduce(max: largest)
+    total = total + a(i)
+    largest = max(largest, a(i))
+  end do
+
   outer: do i = 1, 5
     inner: do j = 1, 3
       if (j == 2) cycle inner
